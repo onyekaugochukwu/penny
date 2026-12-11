@@ -1,0 +1,393 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:p="clr-namespace:Penny">
+
+    <!-- ===== Palette ===== -->
+    <Color x:Key="Penny.AccentColor">#FFE07B39</Color>
+    <SolidColorBrush x:Key="Penny.Accent" Color="{StaticResource Penny.AccentColor}" />
+    <SolidColorBrush x:Key="Penny.AccentHover" Color="#FFEA8C4D" />
+    <SolidColorBrush x:Key="Penny.Surface" Color="#F51C1D20" />
+    <SolidColorBrush x:Key="Penny.SurfaceRaised" Color="#FA25262A" />
+    <SolidColorBrush x:Key="Penny.Border" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="Penny.Text" Color="#FFF3F3F3" />
+    <SolidColorBrush x:Key="Penny.TextDim" Color="#FF9C9DA3" />
+    <SolidColorBrush x:Key="Penny.Hover" Color="#1CFFFFFF" />
+    <SolidColorBrush x:Key="Penny.Pressed" Color="#33FFFFFF" />
+    <SolidColorBrush x:Key="Penny.Separator" Color="#22FFFFFF" />
+
+    <DropShadowEffect x:Key="Penny.Shadow" BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.45" Color="#000000" />
+
+    <!-- ===== Tooltips ===== -->
+    <Style TargetType="ToolTip">
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HasDropShadow" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Background="#F2202124" BorderBrush="{StaticResource Penny.Border}" BorderThickness="1"
+                            CornerRadius="6" Padding="9,5" Margin="4">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Toolbar icon buttons ===== -->
+    <ControlTemplate x:Key="Penny.IconToggleTemplate" TargetType="ToggleButton">
+        <Grid Background="Transparent">
+            <Border x:Name="Bg" CornerRadius="8" Background="Transparent" />
+            <Viewbox Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Canvas Width="24" Height="24">
+                    <Path Data="{Binding Path=(p:Ui.Icon), RelativeSource={RelativeSource TemplatedParent}}"
+                          Stroke="{TemplateBinding Foreground}" StrokeThickness="1.8"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                </Canvas>
+            </Viewbox>
+            <Path x:Name="FlyoutMark" Data="M0,5 L5,5 L5,0 Z" Fill="{TemplateBinding Foreground}" Opacity="0.6"
+                  HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4" Visibility="Collapsed" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="p:Ui.HasFlyout" Value="True">
+                <Setter TargetName="FlyoutMark" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Hover}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Pressed}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Accent}" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsChecked" Value="True" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.AccentHover}" />
+            </MultiTrigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.32" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="Penny.ToolRadio" TargetType="RadioButton">
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Margin" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template" Value="{StaticResource Penny.IconToggleTemplate}" />
+    </Style>
+
+    <Style x:Key="Penny.ToolToggle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Margin" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template" Value="{StaticResource Penny.IconToggleTemplate}" />
+    </Style>
+
+    <Style x:Key="Penny.ToolButton" TargetType="Button">
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Margin" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Bg" CornerRadius="8" Background="Transparent" />
+                        <Viewbox Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="{Binding Path=(p:Ui.Icon), RelativeSource={RelativeSource TemplatedParent}}"
+                                      Stroke="{TemplateBinding Foreground}" StrokeThickness="1.8"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                            </Canvas>
+                        </Viewbox>
+                        <Path x:Name="FlyoutMark" Data="M0,5 L5,5 L5,0 Z" Fill="{TemplateBinding Foreground}" Opacity="0.6"
+                              HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4" Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="p:Ui.HasFlyout" Value="True">
+                            <Setter TargetName="FlyoutMark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Pressed}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.32" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Close button turns red on hover -->
+    <Style x:Key="Penny.CloseButton" TargetType="Button" BasedOn="{StaticResource Penny.ToolButton}">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="#FFFF6B6B" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ===== Flyouts ===== -->
+    <Style x:Key="Penny.Flyout" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Penny.SurfaceRaised}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Penny.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Margin" Value="12" />
+        <Setter Property="Effect" Value="{StaticResource Penny.Shadow}" />
+        <Setter Property="TextElement.Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="TextElement.FontFamily" Value="Segoe UI" />
+        <Setter Property="TextElement.FontSize" Value="12.5" />
+    </Style>
+
+    <Style x:Key="Penny.FlyoutLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Penny.TextDim}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="2,0,0,6" />
+    </Style>
+
+    <ControlTemplate x:Key="Penny.PillToggleTemplate" TargetType="ToggleButton">
+        <Border x:Name="Bg" CornerRadius="8" Background="Transparent" Padding="8,6">
+            <StackPanel Orientation="Horizontal">
+                <Viewbox Width="18" Height="18" VerticalAlignment="Center">
+                    <Canvas Width="24" Height="24">
+                        <Path Data="{Binding Path=(p:Ui.Icon), RelativeSource={RelativeSource TemplatedParent}}"
+                              Stroke="{TemplateBinding Foreground}" StrokeThickness="1.8"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                    </Canvas>
+                </Viewbox>
+                <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Path=(p:Ui.Hint), RelativeSource={RelativeSource TemplatedParent}}"
+                           Foreground="{StaticResource Penny.TextDim}" FontSize="11" Margin="14,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Hover}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="#33E07B39" />
+                <Setter Property="Foreground" Value="#FFFFB27F" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="Penny.PillToggle" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template" Value="{StaticResource Penny.PillToggleTemplate}" />
+    </Style>
+
+    <Style x:Key="Penny.PillRadio" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template" Value="{StaticResource Penny.PillToggleTemplate}" />
+    </Style>
+
+    <Style x:Key="Penny.PillButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bg" CornerRadius="8" Background="Transparent" Padding="8,6">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="18" Height="18" VerticalAlignment="Center">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="{Binding Path=(p:Ui.Icon), RelativeSource={RelativeSource TemplatedParent}}"
+                                          Stroke="{TemplateBinding Foreground}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                </Canvas>
+                            </Viewbox>
+                            <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=(p:Ui.Hint), RelativeSource={RelativeSource TemplatedParent}}"
+                                       Foreground="{StaticResource Penny.TextDim}" FontSize="11" Margin="14,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Pressed}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Colour swatch -->
+    <Style x:Key="Penny.Swatch" TargetType="Button">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="1" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Ellipse x:Name="Ring" Width="26" Height="26" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="2" />
+                        <Ellipse Width="18" Height="18" Fill="{TemplateBinding Background}" Stroke="#40FFFFFF" StrokeThickness="1" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Ring" Property="Stroke" Value="#66FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Small text button (flyouts) -->
+    <Style x:Key="Penny.SmallButton" TargetType="ButtonBase">
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Border x:Name="Bg" CornerRadius="6" Background="#14FFFFFF" Padding="10,5">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="#2AFFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="#3DFFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Slider ===== -->
+    <Style x:Key="Penny.SliderRepeat" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent">
+                        <Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Penny.SliderThumb" TargetType="Thumb">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Ellipse x:Name="Knob" Width="16" Height="16" Fill="White" Stroke="{StaticResource Penny.Accent}" StrokeThickness="3" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Knob" Property="StrokeThickness" Value="4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Penny.Slider" TargetType="Slider">
+        <Setter Property="IsMoveToPointEnabled" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid Height="24" Background="Transparent">
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Style="{StaticResource Penny.SliderRepeat}" Background="{StaticResource Penny.Accent}" Command="Slider.DecreaseLarge" />
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Style="{StaticResource Penny.SliderRepeat}" Background="#40FFFFFF" Command="Slider.IncreaseLarge" />
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Style="{StaticResource Penny.SliderThumb}" />
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- On-screen text editor used by the Text tool -->
+    <Style x:Key="Penny.InkTextBox" TargetType="TextBox">
+        <Setter Property="AcceptsReturn" Value="True" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="MinWidth" Value="24" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <Rectangle Stroke="#D9E07B39" StrokeThickness="1.5" StrokeDashArray="4 3" RadiusX="4" RadiusY="4" Fill="#12808080" />
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="4,2" Focusable="False"
+                                      HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Dark text box (hex input) -->
+    <Style x:Key="Penny.TextBox" TargetType="TextBox">
+        <Setter Property="Foreground" Value="{StaticResource Penny.Text}" />
+        <Setter Property="CaretBrush" Value="{StaticResource Penny.Text}" />
+        <Setter Property="SelectionBrush" Value="{StaticResource Penny.Accent}" />
+        <Setter Property="FontFamily" Value="Consolas" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd" Background="#14FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Padding="6,4">
+                        <ScrollViewer x:Name="PART_ContentHost" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Penny.Accent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

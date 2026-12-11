@@ -1,0 +1,193 @@
+<Window x:Class="Penny.ToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:p="clr-namespace:Penny"
+        Title="Penny"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" ShowActivated="False"
+        SizeToContent="WidthAndHeight" WindowStartupLocation="Manual"
+        FontFamily="Segoe UI" UseLayoutRounding="True">
+
+    <Grid x:Name="Root" Margin="14">
+        <Grid.LayoutTransform>
+            <ScaleTransform x:Name="Zoom" ScaleX="1" ScaleY="1" />
+        </Grid.LayoutTransform>
+
+        <!-- ================= Expanded toolbar ================= -->
+        <Border x:Name="Shell" CornerRadius="14" Background="{StaticResource Penny.Surface}"
+                BorderBrush="{StaticResource Penny.Border}" BorderThickness="1" Effect="{StaticResource Penny.Shadow}">
+            <StackPanel x:Name="Stack" Margin="5">
+
+                <!-- Grip / logo: drag to move -->
+                <Border x:Name="Grip" Width="34" Height="30" Background="Transparent" Cursor="SizeAll"
+                        MouseLeftButtonDown="Grip_MouseLeftButtonDown" ToolTip="Drag to move Penny">
+                    <Grid Width="22" Height="22">
+                        <Ellipse>
+                            <Ellipse.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FFF29A55" Offset="0" />
+                                    <GradientStop Color="#FFC2602A" Offset="1" />
+                                </LinearGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <Viewbox Width="14" Height="14">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="{StaticResource Logo.Nib}" Fill="White" />
+                            </Canvas>
+                        </Viewbox>
+                    </Grid>
+                </Border>
+
+                <!-- Tools -->
+                <RadioButton x:Name="BtnCursor" GroupName="PennyTools" Style="{StaticResource Penny.ToolRadio}" p:Ui.Icon="{StaticResource Icon.Cursor}" Click="Tool_Click" Tag="Cursor" />
+                <RadioButton x:Name="BtnPen" GroupName="PennyTools" Style="{StaticResource Penny.ToolRadio}" p:Ui.Icon="{StaticResource Icon.Pen}" Click="Tool_Click" Tag="Pen" />
+                <RadioButton x:Name="BtnHighlighter" GroupName="PennyTools" Style="{StaticResource Penny.ToolRadio}" p:Ui.Icon="{StaticResource Icon.Highlighter}" Click="Tool_Click" Tag="Highlighter" />
+                <RadioButton x:Name="BtnEraser" GroupName="PennyTools" Style="{StaticResource Penny.ToolRadio}" p:Ui.Icon="{StaticResource Icon.Eraser}" Click="Tool_Click" Tag="Eraser" />
+                <RadioButton x:Name="BtnShape" GroupName="PennyTools" Style="{StaticResource Penny.ToolRadio}" p:Ui.Icon="{StaticResource Icon.Arrow}" p:Ui.HasFlyout="True" Click="Shape_Click" MouseRightButtonUp="Shape_RightClick" />
+                <RadioButton x:Name="BtnText" GroupName="PennyTools" Style="{StaticResource Penny.ToolRadio}" p:Ui.Icon="{StaticResource Icon.Text}" Click="Tool_Click" Tag="Text" />
+
+                <Border x:Name="Sep1" Height="1" Margin="7,4" Background="{StaticResource Penny.Separator}" />
+
+                <!-- Colour & size -->
+                <Button x:Name="BtnColor" Width="34" Height="34" Margin="1" Focusable="False" Cursor="Hand" Click="Color_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Background="Transparent">
+                                <Border x:Name="Bg" CornerRadius="8" Background="Transparent" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bg" Property="Background" Value="{StaticResource Penny.Hover}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Grid Width="26" Height="26">
+                        <Ellipse Stroke="#55FFFFFF" StrokeThickness="1.5" />
+                        <Ellipse x:Name="ColorDot" Width="14" Height="14" Fill="Red" Stroke="#80FFFFFF" StrokeThickness="1" />
+                    </Grid>
+                </Button>
+
+                <Border x:Name="Sep2" Height="1" Margin="7,4" Background="{StaticResource Penny.Separator}" />
+
+                <!-- History -->
+                <Button x:Name="BtnUndo" Style="{StaticResource Penny.ToolButton}" p:Ui.Icon="{StaticResource Icon.Undo}" Click="Undo_Click" />
+                <Button x:Name="BtnRedo" Style="{StaticResource Penny.ToolButton}" p:Ui.Icon="{StaticResource Icon.Redo}" Click="Redo_Click" />
+                <Button x:Name="BtnClear" Style="{StaticResource Penny.ToolButton}" p:Ui.Icon="{StaticResource Icon.Clear}" Click="Clear_Click" />
+                <ToggleButton x:Name="BtnHide" Style="{StaticResource Penny.ToolToggle}" p:Ui.Icon="{StaticResource Icon.Eye}" Click="Hide_Click" />
+
+                <Border x:Name="Sep3" Height="1" Margin="7,4" Background="{StaticResource Penny.Separator}" />
+
+                <!-- Presentation -->
+                <ToggleButton x:Name="BtnWhiteboard" Style="{StaticResource Penny.ToolToggle}" p:Ui.Icon="{StaticResource Icon.Whiteboard}" Click="Whiteboard_Click" />
+                <ToggleButton x:Name="BtnBlackboard" Style="{StaticResource Penny.ToolToggle}" p:Ui.Icon="{StaticResource Icon.Blackboard}" Click="Blackboard_Click" />
+                <ToggleButton x:Name="BtnFade" Style="{StaticResource Penny.ToolToggle}" p:Ui.Icon="{StaticResource Icon.Fade}" Click="Fade_Click" />
+                <ToggleButton x:Name="BtnHalo" Style="{StaticResource Penny.ToolToggle}" p:Ui.Icon="{StaticResource Icon.Halo}" Click="Halo_Click" />
+                <Button x:Name="BtnShot" Style="{StaticResource Penny.ToolButton}" p:Ui.Icon="{StaticResource Icon.Camera}" p:Ui.HasFlyout="True" Click="Shot_Click" />
+
+                <Border x:Name="Sep4" Height="1" Margin="7,4" Background="{StaticResource Penny.Separator}" />
+
+                <!-- App -->
+                <Button x:Name="BtnSettings" Style="{StaticResource Penny.ToolButton}" p:Ui.Icon="{StaticResource Icon.Settings}" Click="Settings_Click" />
+                <Button x:Name="BtnCollapse" Style="{StaticResource Penny.ToolButton}" p:Ui.Icon="{StaticResource Icon.Collapse}" Click="Collapse_Click" />
+                <Button x:Name="BtnClose" Style="{StaticResource Penny.CloseButton}" p:Ui.Icon="{StaticResource Icon.Close}" Click="Close_Click" />
+            </StackPanel>
+        </Border>
+
+        <!-- ================= Collapsed: a single Penny coin ================= -->
+        <Border x:Name="Mini" Visibility="Collapsed" Width="48" Height="48" CornerRadius="24"
+                Background="{StaticResource Penny.Surface}" BorderBrush="{StaticResource Penny.Border}" BorderThickness="1"
+                Effect="{StaticResource Penny.Shadow}" Cursor="Hand"
+                MouseLeftButtonDown="Mini_MouseLeftButtonDown">
+            <Grid>
+                <Grid Width="34" Height="34">
+                    <Ellipse>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFF29A55" Offset="0" />
+                                <GradientStop Color="#FFC2602A" Offset="1" />
+                            </LinearGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Viewbox Width="20" Height="20">
+                        <Canvas Width="24" Height="24">
+                            <Path Data="{StaticResource Logo.Nib}" Fill="White" />
+                        </Canvas>
+                    </Viewbox>
+                </Grid>
+                <!-- Active tool badge -->
+                <Border x:Name="MiniBadge" Width="18" Height="18" CornerRadius="9" Background="{StaticResource Penny.Accent}"
+                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-2,-2" BorderBrush="#FF1C1D20" BorderThickness="1.5">
+                    <Viewbox Width="10" Height="10">
+                        <Canvas Width="24" Height="24">
+                            <Path x:Name="MiniBadgeIcon" Data="{StaticResource Icon.Pen}" Stroke="White" StrokeThickness="2.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ================= Flyouts ================= -->
+        <Popup x:Name="ShapePopup" AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade" Placement="Right" PlacementTarget="{Binding ElementName=BtnShape}">
+            <Border Style="{StaticResource Penny.Flyout}" MinWidth="230">
+                <StackPanel>
+                    <TextBlock Text="SHAPES" Style="{StaticResource Penny.FlyoutLabel}" />
+                    <RadioButton x:Name="OptLine" GroupName="PennyShapes" Style="{StaticResource Penny.PillRadio}" p:Ui.Icon="{StaticResource Icon.Line}" Content="Line" Tag="Line" Click="ShapeOption_Click" />
+                    <RadioButton x:Name="OptArrow" GroupName="PennyShapes" Style="{StaticResource Penny.PillRadio}" p:Ui.Icon="{StaticResource Icon.Arrow}" Content="Arrow" Tag="Arrow" Click="ShapeOption_Click" />
+                    <RadioButton x:Name="OptRect" GroupName="PennyShapes" Style="{StaticResource Penny.PillRadio}" p:Ui.Icon="{StaticResource Icon.Rectangle}" Content="Rectangle" Tag="Rectangle" Click="ShapeOption_Click" />
+                    <RadioButton x:Name="OptEllipse" GroupName="PennyShapes" Style="{StaticResource Penny.PillRadio}" p:Ui.Icon="{StaticResource Icon.Ellipse}" Content="Ellipse" Tag="Ellipse" Click="ShapeOption_Click" />
+                    <TextBlock Margin="4,10,4,0" Foreground="{StaticResource Penny.TextDim}" FontSize="11" TextWrapping="Wrap" MaxWidth="220"
+                               Text="Hold Shift to snap angles or draw squares and circles. Hold Ctrl to draw from the centre." />
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <Popup x:Name="ColorPopup" AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade" Placement="Right" PlacementTarget="{Binding ElementName=BtnColor}"
+               Closed="ColorPopup_Closed">
+            <Border Style="{StaticResource Penny.Flyout}" Width="284">
+                <StackPanel>
+                    <StackPanel x:Name="ColorSection">
+                        <TextBlock x:Name="ColorTitle" Text="PEN COLOUR" Style="{StaticResource Penny.FlyoutLabel}" />
+                        <WrapPanel x:Name="Swatches" Width="252" HorizontalAlignment="Left" />
+                        <TextBlock Text="MY COLOURS" Style="{StaticResource Penny.FlyoutLabel}" Margin="2,10,0,6" />
+                        <WrapPanel x:Name="CustomSwatches" Width="252" HorizontalAlignment="Left" />
+                        <Border x:Name="PickerHost" Visibility="Collapsed" Margin="0,10,0,0">
+                            <p:ColorPicker x:Name="Picker" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock x:Name="SizeTitle" Text="SIZE" Style="{StaticResource Penny.FlyoutLabel}" Margin="2,12,0,4" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="44" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="38" />
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="40" Height="40" HorizontalAlignment="Left">
+                            <Ellipse x:Name="SizePreview" Width="8" Height="8" Fill="Red" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                        <Slider x:Name="SizeSlider" Grid.Column="1" Style="{StaticResource Penny.Slider}" Minimum="1" Maximum="60" VerticalAlignment="Center"
+                                ValueChanged="SizeSlider_ValueChanged" />
+                        <TextBlock x:Name="SizeValue" Grid.Column="2" Text="4" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                   Foreground="{StaticResource Penny.TextDim}" />
+                    </Grid>
+                    <StackPanel x:Name="SizePresets" Orientation="Horizontal" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <Popup x:Name="ShotPopup" AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade" Placement="Right" PlacementTarget="{Binding ElementName=BtnShot}">
+            <Border Style="{StaticResource Penny.Flyout}" MinWidth="250">
+                <StackPanel>
+                    <TextBlock Text="SCREENSHOT" Style="{StaticResource Penny.FlyoutLabel}" />
+                    <Button x:Name="ShotRegion" Style="{StaticResource Penny.PillButton}" p:Ui.Icon="{StaticResource Icon.Region}" Content="Select an area" Click="ShotRegion_Click" />
+                    <Button x:Name="ShotScreen" Style="{StaticResource Penny.PillButton}" p:Ui.Icon="{StaticResource Icon.Monitor}" Content="This screen" Click="ShotScreen_Click" />
+                    <Button x:Name="ShotAll" Style="{StaticResource Penny.PillButton}" p:Ui.Icon="{StaticResource Icon.Monitors}" Content="All screens" Click="ShotAll_Click" />
+                    <Border Height="1" Margin="4,6" Background="{StaticResource Penny.Separator}" />
+                    <Button Style="{StaticResource Penny.PillButton}" p:Ui.Icon="{StaticResource Icon.Folder}" Content="Open screenshots folder" Click="ShotFolder_Click" />
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</Window>
