@@ -172,8 +172,8 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="Toolbar size" VerticalAlignment="Center" />
                                 <Slider Grid.Column="1" Minimum="0.7" Maximum="1.4" TickFrequency="0.05" IsSnapToTickEnabled="True"
-                                        Value="{Binding ToolbarScale}" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{Binding ToolbarScale, StringFormat={}{0:P0}}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                        x:Name="SliderToolbarScale" Value="{Binding ToolbarScale}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=SliderToolbarScale, StringFormat={}{0:P0}}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                             </Grid>
                             <TextBlock Style="{StaticResource Note}" Margin="0,0,0,4"
                                        Text="Drag the Penny logo to move the toolbar. Double-click it to collapse Penny into a small coin." />
@@ -221,8 +221,8 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="Start fading after" VerticalAlignment="Center" />
                                 <Slider Grid.Column="1" Minimum="0" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True"
-                                        Value="{Binding FadeDelaySeconds}" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{Binding FadeDelaySeconds, StringFormat={}{0:0.#} s}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                        x:Name="SliderFadeDelaySeconds" Value="{Binding FadeDelaySeconds}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=SliderFadeDelaySeconds, StringFormat={}{0:0.#} s}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                             </Grid>
                             <Grid Style="{StaticResource Row}">
                                 <Grid.ColumnDefinitions>
@@ -232,8 +232,8 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="Fade out over" VerticalAlignment="Center" />
                                 <Slider Grid.Column="1" Minimum="0.2" Maximum="5" TickFrequency="0.1" IsSnapToTickEnabled="True"
-                                        Value="{Binding FadeDurationSeconds}" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{Binding FadeDurationSeconds, StringFormat={}{0:0.#} s}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                        x:Name="SliderFadeDurationSeconds" Value="{Binding FadeDurationSeconds}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=SliderFadeDurationSeconds, StringFormat={}{0:0.#} s}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -266,8 +266,8 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="Size" VerticalAlignment="Center" />
                                 <Slider Grid.Column="1" Minimum="24" Maximum="160" TickFrequency="2" IsSnapToTickEnabled="True"
-                                        Value="{Binding HaloSize}" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{Binding HaloSize}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                        x:Name="SliderHaloSize" Value="{Binding HaloSize}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=SliderHaloSize}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                             </Grid>
                             <Grid Style="{StaticResource Row}">
                                 <Grid.ColumnDefinitions>
@@ -277,8 +277,8 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="Strength" VerticalAlignment="Center" />
                                 <Slider Grid.Column="1" Minimum="0.15" Maximum="0.9" TickFrequency="0.05" IsSnapToTickEnabled="True"
-                                        Value="{Binding HaloOpacity}" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{Binding HaloOpacity, StringFormat={}{0:P0}}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                        x:Name="SliderHaloOpacity" Value="{Binding HaloOpacity}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=SliderHaloOpacity, StringFormat={}{0:P0}}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                             </Grid>
                             <Grid Style="{StaticResource Row}">
                                 <Grid.ColumnDefinitions>

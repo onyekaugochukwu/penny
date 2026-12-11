@@ -19,6 +19,8 @@ namespace Penny
             public UIElement Element;
             public byte BaseAlpha;
             public double BornAt;
+            public bool WasHighlighter;  // WPF draws highlighters at fixed opacity, so they fade as normal ink
+            public bool Fading;
         }
 
         private readonly List<Item> _items = new();
@@ -54,18 +56,22 @@ namespace Penny
         /// <summary>Stop fading everything (fading switched off): restore full opacity.</summary>
         public void ReleaseAll()
         {
-            foreach (var it in _items)
-            {
-                if (it.Stroke != null)
-                {
-                    var c = it.Stroke.DrawingAttributes.Color;
-                    if (c.A != it.BaseAlpha)
-                        it.Stroke.DrawingAttributes.Color = Color.FromArgb(it.BaseAlpha, c.R, c.G, c.B);
-                }
-                if (it.Element != null) it.Element.Opacity = 1;
-            }
+            foreach (var it in _items) Restore(it);
             _items.Clear();
             _timer.Stop();
+        }
+
+        private static void Restore(Item it)
+        {
+            if (it.Stroke != null)
+            {
+                var da = it.Stroke.DrawingAttributes;
+                var c = da.Color;
+                if (c.A != it.BaseAlpha) da.Color = Color.FromArgb(it.BaseAlpha, c.R, c.G, c.B);
+                if (it.WasHighlighter && !da.IsHighlighter) da.IsHighlighter = true;
+            }
+            if (it.Element != null) it.Element.Opacity = 1;
+            it.Fading = false;
         }
 
         /// <summary>Forget items whose canvas was cleared.</summary>
@@ -86,12 +92,7 @@ namespace Penny
                 if (!alive)
                 {
                     // It may come back via undo; in that case it should not stay faded.
-                    if (it.Stroke != null)
-                    {
-                        var c0 = it.Stroke.DrawingAttributes.Color;
-                        it.Stroke.DrawingAttributes.Color = Color.FromArgb(it.BaseAlpha, c0.R, c0.G, c0.B);
-                    }
-                    else if (it.Element != null) it.Element.Opacity = 1;
+                    Restore(it);
                     _items.RemoveAt(i);
                     continue;
                 }
@@ -114,9 +115,20 @@ namespace Penny
                 double k = 1 - t * t;
                 if (it.Stroke != null)
                 {
-                    var c = it.Stroke.DrawingAttributes.Color;
-                    byte a = (byte)Math.Round(it.BaseAlpha * k);
-                    if (a != c.A) it.Stroke.DrawingAttributes.Color = Color.FromArgb(a, c.R, c.G, c.B);
+                    var da = it.Stroke.DrawingAttributes;
+                    if (!it.Fading)
+                    {
+                        it.Fading = true;
+                        if (da.IsHighlighter)
+                        {
+                            it.WasHighlighter = true;
+                            da.IsHighlighter = false;
+                        }
+                    }
+                    double start = it.WasHighlighter ? it.BaseAlpha * 0.5 : it.BaseAlpha;
+                    var c = da.Color;
+                    byte a = (byte)Math.Round(start * k);
+                    if (a != c.A) da.Color = Color.FromArgb(a, c.R, c.G, c.B);
                 }
                 else
                 {

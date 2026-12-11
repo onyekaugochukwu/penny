@@ -290,7 +290,8 @@ namespace Penny
                 FinishShape();
                 e.Handled = true;
             }
-            EndGesture();
+            // Let InkCanvas finish the stroke / erase first so it joins this undo step.
+            Dispatcher.BeginInvoke(new Action(EndGesture), DispatcherPriority.Input);
         }
 
         private void OnWheel(object sender, MouseWheelEventArgs e)

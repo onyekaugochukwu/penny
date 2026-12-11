@@ -441,9 +441,12 @@ namespace Penny
 
                 var (min, max) = slot.SizeRange();
                 double size = eraser ? _c.Settings.EraserSize : _c.Settings.Brush(slot).Size;
-                SizeSlider.Minimum = min;
-                SizeSlider.Maximum = max;
-                SizeSlider.Value = Math.Clamp(size, min, max);
+                if (!SizeSlider.IsMouseCaptureWithin)
+                {
+                    SizeSlider.Minimum = min;
+                    SizeSlider.Maximum = max;
+                    SizeSlider.Value = Math.Clamp(size, min, max);
+                }
                 UpdateSizePreview();
 
                 SizePresets.Children.Clear();
